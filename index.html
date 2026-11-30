@@ -229,7 +229,7 @@
         background: var(--navy); color: var(--on-navy); border-radius: var(--radius);
         overflow: hidden; display: flex; flex-direction: column;
       }
-      .clip video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #000; }
+      .clip video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #000; flex: none; }
       .clip .meta { padding: 16px 16px 18px; }
       .clip .pid {
         font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
@@ -470,7 +470,7 @@
         </div>
         <div class="clips">
           <article class="clip">
-            <video width="720" height="1280" controls playsinline preload="none" poster="videos/h02-poster.jpg" src="videos/h02.mp4" aria-label="Demo clip for prompt H02, door opens to another world"></video>
+            <video controls playsinline preload="none" poster="videos/h02-poster.jpg" src="videos/h02.mp4" aria-label="Demo clip for prompt H02, door opens to another world"></video>
             <div class="meta">
               <span class="pid">H02 · HOOK</span>
               <h3>Door opens to another world</h3>
@@ -478,7 +478,7 @@
             </div>
           </article>
           <article class="clip">
-            <video width="720" height="1280" controls playsinline preload="none" poster="videos/h10-poster.jpg" src="videos/h10.mp4" aria-label="Demo clip for prompt H10, elevator opens on the wrong floor"></video>
+            <video controls playsinline preload="none" poster="videos/h10-poster.jpg" src="videos/h10.mp4" aria-label="Demo clip for prompt H10, elevator opens on the wrong floor"></video>
             <div class="meta">
               <span class="pid">H10 · HOOK</span>
               <h3>Elevator opens on the wrong floor</h3>
@@ -486,7 +486,7 @@
             </div>
           </article>
           <article class="clip">
-            <video width="720" height="1280" controls playsinline preload="none" poster="videos/s05-poster.jpg" src="videos/s05.mp4" aria-label="Demo clip for prompt S05, footprints in the snow"></video>
+            <video controls playsinline preload="none" poster="videos/s05-poster.jpg" src="videos/s05.mp4" aria-label="Demo clip for prompt S05, footprints in the snow"></video>
             <div class="meta">
               <span class="pid">S05 · STORY BEAT</span>
               <h3>Tension: footprints in the snow</h3>
@@ -494,7 +494,7 @@
             </div>
           </article>
           <article class="clip">
-            <video width="720" height="1280" controls playsinline preload="none" poster="videos/c06-poster.jpg" src="videos/c06.mp4" aria-label="Demo clip for prompt C06, character in the rain with a red scarf"></video>
+            <video controls playsinline preload="none" poster="videos/c06-poster.jpg" src="videos/c06.mp4" aria-label="Demo clip for prompt C06, character in the rain with a red scarf"></video>
             <div class="meta">
               <span class="pid">C06 · SAME CHARACTER</span>
               <h3>Character in the rain (silhouette + scarf)</h3>
