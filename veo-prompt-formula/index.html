@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>6-Part AI Video Prompt Formula for Veo &amp; Kling | Pixelsless</title>
+    <meta name="description" content="Learn the 6-part AI video prompt formula — camera, subject, action, light, audio, negative — with a worked example for Veo, Kling, Seedance and Flow." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://zheonebro.github.io/pixelsless/veo-prompt-formula/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="6-Part AI Video Prompt Formula for Veo &amp; Kling | Pixelsless" />
+    <meta property="og:description" content="Learn the 6-part AI video prompt formula — camera, subject, action, light, audio, negative — with a worked example for Veo, Kling, Seedance and Flow." />
+    <meta property="og:url" content="https://zheonebro.github.io/pixelsless/veo-prompt-formula/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="6-Part AI Video Prompt Formula for Veo &amp; Kling | Pixelsless" />
+    <meta name="twitter:description" content="Learn the 6-part AI video prompt formula — camera, subject, action, light, audio, negative — with a worked example for Veo, Kling, Seedance and Flow." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf9f5; --surface: #ffffff; --surface-2: #f0eee6;
+        --ink: #0c1425; --ink-2: #39445a; --muted: #68707f; --line: #e2ded0;
+        --navy: #0c1425; --yellow: #ffd60a; --on-navy: #eef2f8; --on-navy-2: #a9b6cc;
+        --radius: 16px; --maxw: 820px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a111f; --surface: #111b2e; --surface-2: #0d1626;
+          --ink: #eef2f8; --ink-2: #bcc7da; --muted: #8b98b0; --line: #22304a;
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 "Public Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+      h1, h2, h3 { font-family: "Bricolage Grotesque", "Public Sans", sans-serif; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+      a { color: inherit; }
+      p { margin: 0; }
+      .topbar { background: var(--navy); color: var(--on-navy); }
+      .topbar .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+      .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 18px; letter-spacing: .12em; color: #fff; text-decoration: none; }
+      .brand em { font-style: normal; color: var(--yellow); }
+      .topbar a.back { color: var(--on-navy-2); text-decoration: none; font-weight: 600; font-size: 15px; }
+      .topbar a.back:hover { color: #fff; }
+      header.hero { background: var(--navy); color: var(--on-navy); border-top: 6px solid var(--yellow); padding: 48px 0 56px; }
+      header.hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: #fff; }
+      header.hero h1 span { color: var(--yellow); }
+      header.hero p { margin-top: 16px; color: var(--on-navy-2); font-size: 18px; max-width: 40em; }
+      article { padding: 56px 0 64px; }
+      article h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 800; margin-top: 44px; }
+      article h2:first-child { margin-top: 0; }
+      article p { margin-top: 14px; color: var(--ink-2); }
+      article p.lede { color: var(--ink); font-size: 18.5px; }
+      .parts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 18px; counter-reset: part; }
+      .parts li { display: flex; gap: 14px; }
+      .parts .num { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; margin-top: 2px; background: var(--navy); color: var(--yellow); display: grid; place-items: center; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 16px; }
+      @media (prefers-color-scheme: dark) { .parts .num { background: var(--yellow); color: var(--navy); } }
+      .parts b { display: block; font-size: 16.5px; color: var(--ink); }
+      .parts span { color: var(--ink-2); font-size: 15.5px; }
+      code.block {
+        font-family: "IBM Plex Mono", monospace; font-size: 14.5px; line-height: 1.65;
+        display: block; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 10px; padding: 14px 16px; margin-top: 14px; white-space: pre-wrap; word-break: break-word; color: var(--ink);
+      }
+      .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+      .vs .box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+      .vs .box.bad { border-top: 4px solid #ef4444; }
+      .vs .box.good { border-top: 4px solid #ffd60a; }
+      .vs h3 { font-size: 16px; font-weight: 800; }
+      .vs p { margin-top: 8px; font-size: 15px; }
+      article ul.tight { margin: 16px 0 0; padding-left: 22px; display: grid; gap: 8px; color: var(--ink-2); }
+      .cta { background: var(--navy); color: var(--on-navy); border-radius: 20px; padding: 32px; margin-top: 48px; border-top: 6px solid var(--yellow); }
+      .cta h2 { font-size: 1.6rem; color: #fff; margin-top: 0; }
+      .cta p { margin-top: 12px; color: var(--on-navy-2); }
+      .cta p a { color: var(--yellow); font-weight: 700; }
+      .cta .btn { display: inline-block; margin-top: 20px; padding: 13px 26px; background: var(--yellow); color: var(--navy); font-weight: 700; font-size: 16px; text-decoration: none; border-radius: 12px; }
+      footer { background: var(--navy); color: var(--on-navy-2); padding: 26px 0 34px; font-size: 14px; border-top: 1px solid rgba(238,242,248,.14); }
+      footer a { color: var(--yellow); text-decoration: none; font-weight: 600; }
+      @media (max-width: 600px) {
+        body { font-size: 16px; }
+        .vs { grid-template-columns: 1fr; }
+        article { padding: 40px 0 48px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap">
+        <a class="brand" href="../">PIXELS<em>LESS</em></a>
+        <a class="back" href="../">← Back to Pixelsless</a>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="wrap">
+        <h1>The 6-part AI video prompt formula <span>for Veo, Kling &amp; Seedance</span></h1>
+        <p>One vague sentence makes the model invent everything — camera, light, sound, framing — and every re-roll invents something different. Answer six questions in the same order instead, and your clips start to look like one story.</p>
+      </div>
+    </header>
+
+    <article>
+      <div class="wrap">
+        <p class="lede">A video model is not a mind reader. When you type one vague sentence — “cool cinematic video of a girl in the rain” — the model has to invent the camera angle, the lighting, the sound and the framing. Every re-roll invents them differently, which is why clips generated from the same idea can look like they came from four different films.</p>
+        <p>A structured prompt removes the guessing. It answers six questions in the same order, every time: what the camera does, who or what is in the frame, the one thing that happens, how the scene is lit, what it sounds like, and what must not appear. Give the model those six answers and it has almost nothing left to improvise. This page explains each part, with a worked example you can copy.</p>
+
+        <h2>The six parts, in order</h2>
+        <ol class="parts">
+          <li><span class="num">1</span><div><b>Camera — how the shot is framed and how it moves</b><span>Start with the shot, not the story. “Wide shot”, “slow push-in” or “low angle, static” tells the model where to stand and whether to move. Use one camera move per prompt: two moves in one sentence usually produce a confused middle. Pick the framing that serves the moment — a wide shot for a place, a close-up for a reaction — and leave the rest to the other five parts.</span></div></li>
+          <li><span class="num">2</span><div><b>Subject — who or what is in the frame</b><span>Name exactly who or what is in the frame, in words you can repeat. “A woman with short black hair, a red scarf and a denim jacket” is a subject; “a girl” is not, because the model will draw a different girl every time. If a character must appear in several clips, copy the same description word for word into every prompt. Changing one adjective is enough to change the face.</span></div></li>
+          <li><span class="num">3</span><div><b>Action — the one thing that happens</b><span>One thing happens. “She turns and walks into the rain” is an action; “she walks, turns, looks back and waves” is four actions fighting for eight seconds. Video models handle a single clear movement far better than a list. If the scene needs two beats, make two clips — that is the whole idea behind the 3-clip story method: hook, tension, payoff, one action each.</span></div></li>
+          <li><span class="num">4</span><div><b>Light — time of day, source, mood</b><span>Light is the cheapest way to set a mood. “Golden hour”, “cold moonlight” or “warm lamplight in a dark room” each give the model a palette and a time of day in three words. Name the light source when it matters — a street lamp, a window, a neon sign — because the model lights the scene from what you name. Vague light (“cinematic lighting”) is the most common wasted word in a prompt.</span></div></li>
+          <li><span class="num">5</span><div><b>Audio / SFX — what the scene sounds like</b><span>Silent clips feel unfinished, and the model cannot add sound you never asked for. A short audio cue — “soft rain, distant thunder” or “waves, wind, gull cries” — tells the generator what the scene should sound like, and it often improves the visuals too, because sound and motion are linked in the training data. Keep it to two or three sounds; a long list reads as noise.</span></div></li>
+          <li><span class="num">6</span><div><b>Negative — what must not appear</b><span>The last part is what must not appear: “no face, no text, no watermark” is the standard shield for faceless Shorts. Without a negative prompt, models often add the things they see most in training data — a face turning to camera, on-screen text, an extra person walking into frame. A negative prompt costs nothing and removes the most common reason a good clip gets deleted.</span></div></li>
+        </ol>
+
+        <h2>A worked example: the same scene, two ways</h2>
+        <p>The idea is identical in both versions. Only the amount of information changes.</p>
+        <div class="vs">
+          <div class="box bad">
+            <h3>Messy prompt</h3>
+            <p>“cool cinematic video of a girl in the rain”</p>
+            <p>The model must guess the camera, the light, the sound and the framing — and it will guess differently on every re-roll.</p>
+          </div>
+          <div class="box good">
+            <h3>Structured prompt</h3>
+            <p>“[Wide shot] A lone figure in a red scarf stands under a glowing street lamp in the rain at night, seen from behind. [Audio] soft rain, distant thunder. [Negative] no face, no text, no watermark.”</p>
+            <p>Every choice is stated. The second and third try keep the same framing, the same light and the same mood.</p>
+          </div>
+        </div>
+        <p>Copy the structured version into Veo, Flow, Seedance or Kling as it is, then change only the subject to make a new clip:</p>
+        <code class="block">[Wide shot] A lone figure in a red scarf stands under a glowing street lamp in the rain at night, seen from behind. [Audio] soft rain, distant thunder. [Negative] no face, no text, no watermark.</code>
+        <p>A structured prompt will not guarantee a perfect clip — no prompt does. What it guarantees is consistency: the same framing, the same light and the same mood across the clips that have to look like one story.</p>
+
+        <h2>Keeping one character consistent across clips</h2>
+        <p>Consistency is mostly a copy-paste discipline. Describe your character with the exact same phrase in every prompt, keep the same aspect ratio (9:16 for Shorts) and the same negative prompt, and change only the action and the camera move. The moment you reword the subject — “a girl in a red scarf” in one clip, “a young woman wearing a crimson scarf” in the next — the model treats it as a different person. The same-character prompts in the 60-prompt pack (C01–C10) are built this way, and the <a href="https://pixelsless.gumroad.com/l/ai-video-prompt-builder-system">AI Video Prompt Builder System</a> keeps the subject block fixed while you swap the other five parts.</p>
+
+        <h2>Five mistakes that break a good prompt</h2>
+        <ul class="tight">
+          <li>Changing the subject description between clips — the character changes with it.</li>
+          <li>Packing two or three actions into one prompt — the model picks one at random.</li>
+          <li>Forgetting the negative prompt — faces, text and watermarks creep back in.</li>
+          <li>Writing dialogue or on-screen words the model will misspell.</li>
+          <li>Asking for two camera moves at once — the middle of the clip turns to mush.</li>
+        </ul>
+
+        <h2>Does the same prompt work in Veo, Flow, Seedance and Kling?</h2>
+        <p>Yes — the formula is plain text, and all four tools accept a text prompt plus a negative prompt. What changes per tool is small: the exact settings, the aspect-ratio wording and the negative-prompt syntax. That is why every prompt in the <a href="https://zheonebro.github.io/pixelsless/">60 AI Video Prompts pack</a> carries a tool note saying what to adjust for Veo (including Google Flow), Seedance and Kling, instead of pretending one wording fits all four perfectly.</p>
+
+        <div class="cta">
+          <h2>Want the formula ready-made?</h2>
+          <p>The <a href="https://zheonebro.github.io/pixelsless/">60 AI Video Prompts: Faceless Story Shorts Pack</a> ($19) follows this exact structure in all 60 prompts — each with a negative prompt, exact settings, an on-screen hook line and a tool note. Or build your own with the <a href="https://pixelsless.gumroad.com/l/ai-video-prompt-builder-system">AI Video Prompt Builder System</a> — 155 modular blocks and a spreadsheet that assembles the prompt from dropdowns. Start free with the <a href="https://zheonebro.github.io/pixelsless/free-faceless-hooks/">10 free faceless hook prompts</a>.</p>
+          <a class="btn" href="https://zheonebro.github.io/pixelsless/">See the pack — $19</a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      <div class="wrap">
+        <div><strong style="color:#fff;">Pixelsless</strong> — part of <a href="https://zheonebro.github.io/hiddenpixels/">Hidden Pixels</a>. Sold and delivered via Gumroad. One-time payments, no subscriptions.</div>
+      </div>
+    </footer>
+  </body>
+</html>
