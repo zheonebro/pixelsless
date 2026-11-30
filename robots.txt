@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zheonebro.github.io/faceless-story-shorts/sitemap.xml
+Sitemap: https://zheonebro.github.io/pixelsless/sitemap.xml
