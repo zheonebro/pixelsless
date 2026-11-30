@@ -394,6 +394,27 @@
         html { scroll-behavior: auto; }
         .btn { transition: none; }
       }
+      /* ---------- tabs (Model 1: Proof-First + 5-Tab Explorer) ---------- */
+      .tabs-nav-wrap { padding-top: 8px; scroll-margin-top: 20px; }
+      .tabs-nav {
+        display: flex; gap: 8px; overflow-x: auto; white-space: nowrap;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      }
+      .tabs-nav::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        flex: 0 0 auto; min-height: 46px; padding: 10px 20px; border-radius: 999px;
+        border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+        font: 700 15px "Public Sans", sans-serif; cursor: pointer;
+        scroll-snap-align: start;
+      }
+      .tab-btn:hover { border-color: var(--ink); }
+      .tab-btn[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--yellow); }
+      .tab-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+      [role="tabpanel"] { padding-top: 36px; }
+      [role="tabpanel"][hidden] { display: none; }
     </style>
   </head>
   <body>
@@ -482,7 +503,18 @@
     </section>
 
     <!-- ================= FREE SAMPLE ================= -->
-    <section class="alt" id="sample">
+    <!-- ================= TABS (Model 1: Proof-First + 5-Tab Explorer) ================= -->
+    <div class="wrap tabs-nav-wrap">
+      <div class="tabs-nav" role="tablist" aria-label="Product details">
+        <button class="tab-btn" type="button" role="tab" id="tab-sample" aria-controls="sample" aria-selected="true" tabindex="0">Free Sample</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-method" aria-controls="method" aria-selected="false" tabindex="-1">The Method</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-inside" aria-controls="inside" aria-selected="false" tabindex="-1">What&rsquo;s Inside</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-contents" aria-controls="contents" aria-selected="false" tabindex="-1">All 60 Prompts</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-faq" aria-controls="faq" aria-selected="false" tabindex="-1">FAQ</button>
+      </div>
+    </div>
+
+    <section class="alt" id="sample" role="tabpanel" aria-labelledby="tab-sample">
       <div class="wrap">
         <div class="sec-head">
           <h2>Try prompt H02 free — the full entry</h2>
@@ -521,7 +553,7 @@
     </section>
 
     <!-- ================= METHOD ================= -->
-    <section id="method">
+    <section id="method" role="tabpanel" aria-labelledby="tab-method" hidden>
       <div class="wrap">
         <div class="method-grid">
           <div>
@@ -543,7 +575,7 @@
     </section>
 
     <!-- ================= WHAT'S INSIDE ================= -->
-    <section class="alt" id="inside">
+    <section class="alt" id="inside" role="tabpanel" aria-labelledby="tab-inside" hidden>
       <div class="wrap">
         <div class="sec-head">
           <h2>What’s Inside the 24-Page v1.5 Pack ($19)</h2>
@@ -602,7 +634,7 @@
     </section>
 
     <!-- ================= FULL CONTENTS ================= -->
-    <section id="contents">
+    <section id="contents" role="tabpanel" aria-labelledby="tab-contents" hidden>
       <div class="wrap">
         <div class="sec-head">
           <h2>All 60 prompts — the full list</h2>
@@ -702,30 +734,7 @@
     </section>
 
     <!-- ================= PRICING ================= -->
-    <section class="alt" id="buy">
-      <div class="wrap">
-        <div class="price-card">
-          <div>
-            <h2>Pixelsless — the complete pack</h2>
-            <div class="big">$19</div>
-            <p class="once">One-time payment. No subscription. Free updates for all v1.x releases.</p>
-            <a class="btn" href="https://pixelsless.gumroad.com/l/faceless-story-shorts-60-ai-video-prompts" target="_blank" rel="noopener">Buy now on Gumroad</a>
-            <p class="fineprint">Secure checkout on Gumroad. The files are available for download immediately after payment.</p>
-          </div>
-          <ul>
-            <li><span class="tick">✓</span><span>24-page illustrated PDF — all 60 prompts with demo stills and the two methods</span></li>
-            <li><span class="tick">✓</span><span>prompts-copy-paste.txt — every prompt ready to paste into your tool</span></li>
-            <li><span class="tick">✓</span><span>prompts.csv — the full pack as a spreadsheet for planning a month of posts</span></li>
-            <li><span class="tick">✓</span><span>Storyboard template — plan hook, tension and payoff before you spend credits</span></li>
-            <li><span class="tick">✓</span><span>30-day posting plan — one story Short a day for a month</span></li>
-            <li><span class="tick">✓</span><span>License: personal use and client work. The videos you make are yours.</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FAQ ================= -->
-    <section id="faq">
+    <section id="faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
       <div class="wrap">
         <div class="sec-head">
           <h2>Frequently Asked Questions</h2>
@@ -776,6 +785,29 @@
         </div>
       </div>
     </section>
+    <section class="alt" id="buy">
+      <div class="wrap">
+        <div class="price-card">
+          <div>
+            <h2>Pixelsless — the complete pack</h2>
+            <div class="big">$19</div>
+            <p class="once">One-time payment. No subscription. Free updates for all v1.x releases.</p>
+            <a class="btn" href="https://pixelsless.gumroad.com/l/faceless-story-shorts-60-ai-video-prompts" target="_blank" rel="noopener">Buy now on Gumroad</a>
+            <p class="fineprint">Secure checkout on Gumroad. The files are available for download immediately after payment.</p>
+          </div>
+          <ul>
+            <li><span class="tick">✓</span><span>24-page illustrated PDF — all 60 prompts with demo stills and the two methods</span></li>
+            <li><span class="tick">✓</span><span>prompts-copy-paste.txt — every prompt ready to paste into your tool</span></li>
+            <li><span class="tick">✓</span><span>prompts.csv — the full pack as a spreadsheet for planning a month of posts</span></li>
+            <li><span class="tick">✓</span><span>Storyboard template — plan hook, tension and payoff before you spend credits</span></li>
+            <li><span class="tick">✓</span><span>30-day posting plan — one story Short a day for a month</span></li>
+            <li><span class="tick">✓</span><span>License: personal use and client work. The videos you make are yours.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
 
     <!-- ================= FINAL CTA ================= -->
     <section class="final">
@@ -834,6 +866,54 @@
             videos.forEach(function (other) { if (other !== v) other.pause(); });
           });
         });
+      })();
+    </script>
+    <script>
+      // Tabs — Model 1: Proof-First + 5-Tab Explorer (vanilla JS, WAI-ARIA)
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        var panels = {};
+        tabs.forEach(function (tab) {
+          panels[tab.getAttribute('aria-controls')] = document.getElementById(tab.getAttribute('aria-controls'));
+        });
+        function activateTab(id, updateHash) {
+          tabs.forEach(function (tab) {
+            var selected = tab.getAttribute('aria-controls') === id;
+            tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+            tab.tabIndex = selected ? 0 : -1;
+          });
+          Object.keys(panels).forEach(function (key) {
+            if (panels[key]) panels[key].hidden = key !== id;
+          });
+          if (updateHash) {
+            try { history.replaceState(null, '', '#' + id); } catch (e) {}
+          }
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () {
+            activateTab(tab.getAttribute('aria-controls'), true);
+          });
+          tab.addEventListener('keydown', function (e) {
+            var next = null;
+            if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+            else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+            else if (e.key === 'Home') next = tabs[0];
+            else if (e.key === 'End') next = tabs[tabs.length - 1];
+            if (next) { e.preventDefault(); next.focus(); activateTab(next.getAttribute('aria-controls'), true); }
+          });
+        });
+        function openFromHash(scroll) {
+          var id = window.location.hash ? window.location.hash.slice(1) : '';
+          if (panels[id]) {
+            activateTab(id, false);
+            if (scroll) {
+              var nav = document.querySelector('.tabs-nav-wrap');
+              if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        }
+        document.addEventListener('DOMContentLoaded', function () { openFromHash(true); });
+        window.addEventListener('hashchange', function () { openFromHash(false); });
       })();
     </script>
   </body>
