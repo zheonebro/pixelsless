@@ -221,8 +221,10 @@
       .sec-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; }
       .sec-head p { margin-top: 12px; color: var(--ink-2); font-size: 17.5px; }
 
-      /* ---------- demo clips ---------- */
-      .clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+      /* ---------- demo clips (compact: whole section fits one small screen) ---------- */
+      #demo { padding: 44px 0; }
+      #demo .sec-head { margin-bottom: 22px; }
+      .clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 760px; margin-inline: auto; }
       .clip {
         background: var(--navy); color: var(--on-navy); border-radius: var(--radius);
         overflow: hidden; display: flex; flex-direction: column;
@@ -370,7 +372,7 @@
       /* ---------- responsive ---------- */
       @media (max-width: 960px) {
         .hero-inner { grid-template-columns: 1fr; gap: 36px; padding: 44px 0 48px; }
-        .clips { grid-template-columns: repeat(2, 1fr); }
+        .clips { grid-template-columns: repeat(4, 1fr); gap: 12px; }
         .cats { grid-template-columns: repeat(2, 1fr); }
         .method-grid { grid-template-columns: 1fr; }
         .price-card { grid-template-columns: 1fr; padding: 30px 24px; }
@@ -386,6 +388,8 @@
         .includes { grid-template-columns: 1fr; }
         .toc-row { grid-template-columns: 48px 1fr; }
         .toc-row .tset { grid-column: 2; text-align: left; }
+        .clips { gap: 8px; }
+        .clip .meta { display: none; }
         .stickybar { display: flex; }
         body { padding-bottom: 76px; }
         .buy-row .btn { width: 100%; }
